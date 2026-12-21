@@ -325,6 +325,7 @@ async function showCountry(country) {
 
 $("countryFlag").alt = `${country.name.common} flag`;
   $("countryCode").textContent = country.cca3;
+  await loadPopulation(country.cca3);
   $("capital").textContent = country.capital?.join(", ") || "N/A";
   $("region").textContent = country.region || "N/A";
   let continent = "N/A";
@@ -348,6 +349,11 @@ if (country.region === "Asia") {
 $("continent").textContent = continent;
   $("population").textContent = "Loading...";
 $("popNote").textContent = "Fetching latest available data...";
+$("popNote").innerHTML =
+    `Source: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL"
+    target="_blank" rel="noopener noreferrer"
+    style="color:#60a5fa;text-decoration:none;">
+    World Bank ↗</a>`;
 
 try {
     const popResponse = await fetch(
